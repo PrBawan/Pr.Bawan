@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terminal-Spickzettel</title>
+<meta name="claude:search" content="Durchsuchbarer Terminal-Spickzettel für Einsteiger mit Umschalter zwischen macOS und FreeBSD. Erklärt Schreibregeln wie Leerzeichen, Anführungszeichen, Minus und Pfade und listet die wichtigsten Befehle mit kopierbaren Beispielen. Gestaltet in Weiß, Smaragdgrün und Rosa mit einer beschrifteten Terminal-Grafik. Auch bekannt als Cheat Sheet, Kommandozeilen-Referenz oder Shell-Befehlsliste.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#04140d);--ink:light-dark(#111,#e6f2ec);--mute:light-dark(#555,#9fb8ad);
+--em:#00a86b;--emi:light-dark(#00754a,#3fd49a);--pk:light-dark(#ffd6e0,#2a1620);--pki:light-dark(#111,#ffd6e0);
+--rule:light-dark(#e5e5e5,#15302a);--code:#0c1411;--codei:#e3f3ea;--bad:light-dark(#b0123f,#ff7f9f);
+--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:150px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 14px;font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0;font-weight:800}
+code,kbd,pre{font-family:var(--mono)}
+code{overflow-wrap:anywhere}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--emi);outline-offset:2px}
+
+/* Kopfbereich: zwei Blöcke wie eine Packung */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.hero>div{padding:clamp(24px,4vw,56px) max(4vw,16px)}
+.lead{background:var(--em);color:#04140d}
+.lead p{font-size:17px;max-width:44ch;margin:0 0 18px}
+.lead ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-weight:600}
+.lead li{display:flex;gap:10px;align-items:baseline}
+.lead li b{flex:none;width:1.6em;height:1.6em;display:grid;place-items:center;background:#04140d;color:var(--em);border-radius:50%;font-size:13px}
+.pic{background:var(--pk);color:var(--pki);display:flex;flex-direction:column;justify-content:center;gap:12px}
+.term{background:var(--code);color:var(--codei);border-radius:12px;box-shadow:0 18px 40px -18px #0008,0 2px 0 #fff1 inset;overflow:hidden}
+.bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:linear-gradient(#2a302d,#1d2320);font:13px var(--mono);color:#9fb8ad}
+.bar i{width:12px;height:12px;border-radius:50%;display:block}
+.bar span{margin-inline:auto;padding-right:44px}
+.bsd .bar{background:#1b0f13;color:#ff9fb6;justify-content:flex-start}.bsd .bar i{display:none}.bsd .bar span{margin:0;padding:0}
+.tb{padding:18px 18px 20px;font:15px/1.5 var(--mono)}
+.anat{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 12px;margin-bottom:14px}
+.tok{display:flex;flex-direction:column;align-items:center}
+.tok>code{padding:2px 4px;border-radius:4px;font-size:clamp(15px,2vw,19px);white-space:pre}
+.tok>small{font:600 13px/1.2 "Schibsted Grotesk",sans-serif;text-align:center;max-width:9em;margin-top:2px;color:#cfe3d9}
+.tok>small::before{content:"";display:block;width:1px;height:14px;margin:0 auto 3px;background:currentColor;opacity:.6}
+.t1{color:#7f948a}.t2{background:#00a86b33;color:#5ff0b0}.t3{background:#ffd6e022;color:#ffd6e0;min-width:1.2em;text-align:center}.t4{background:#f7e46333;color:#f7e463}.t5{background:#4fc1c633;color:#8fe6ea}
+.out{color:#9fb8ad;font-size:13px;white-space:pre;overflow-x:auto;border-top:1px dashed #ffffff22;padding-top:10px}
+.pic>small{font-size:13px;opacity:.8}
+
+/* Werkzeugleiste */
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule);padding-block:12px}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.seg{display:flex;background:var(--pk);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;color:var(--pki);min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.find{flex:1 1 260px;position:relative}
+.find input{width:100%;min-height:48px;font-size:16px;padding:0 44px 0 16px;border:2px solid var(--ink);border-radius:12px;background:var(--bg);color:var(--ink)}
+.find kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:13px;border:1px solid var(--rule);border-radius:6px;padding:1px 7px;color:var(--mute)}
+#cnt{font-size:14px;color:var(--mute);white-space:nowrap}
+.scroll{display:flex;gap:6px;margin-top:10px;padding-bottom:2px}
+.scroll a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;background:var(--pk);color:var(--pki);white-space:nowrap}
+.scroll a:hover{background:var(--em);color:#04140d}
+@media(max-width:900px){.scroll{display:none}html{scroll-padding-top:90px}}
+
+/* Abschnitte & Einträge */
+section{padding-top:clamp(20px,3vw,40px)}
+.sh{display:flex;align-items:baseline;gap:12px;border-top:4px solid var(--ink);padding-top:12px;margin-bottom:6px}
+.sh span{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:0 40px}
+.it{border-top:1px solid var(--rule);padding:16px 0}
+.it h3{margin:0 0 4px;font:600 18px/1.3 var(--mono);color:var(--emi)}
+.it h3 .os{font:600 12px "Schibsted Grotesk",sans-serif;color:var(--pki);background:var(--pk);padding:2px 8px;border-radius:999px;margin-left:8px;vertical-align:3px}
+.it p{margin:0 0 8px;max-width:68ch}
+.ex{display:flex;align-items:stretch;background:var(--code);color:var(--codei);border-radius:8px;margin-top:6px;overflow:hidden}
+.ex pre{margin:0;padding:10px 12px;flex:1;overflow-x:auto;font-size:14px;line-height:1.5}
+.ex pre em{font-style:normal;color:#7f948a}
+.ex button{flex:none;border:0;background:#ffffff10;color:#cfe3d9;min-width:64px;cursor:pointer;font-size:13px;font-weight:600}
+.ex button:hover{background:var(--em);color:#04140d}
+.lab{display:inline-block;font-size:13px;font-weight:800;margin:8px 0 0}
+.ok .lab{color:var(--emi)}.no .lab{color:var(--bad)}
+.no .ex{background:#2a0f18}.no .ex pre{text-decoration:line-through;text-decoration-color:#ff7f9f88}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0;padding-left:12px;border-left:3px solid var(--pk)}
+.warn{border-left-color:var(--bad);color:var(--ink)}
+kbd.k{font:600 14px var(--mono);background:var(--pk);color:var(--pki);border-radius:6px;padding:2px 8px;box-shadow:0 2px 0 #0002}
+mark{background:#ffd6e0;color:#111;border-radius:3px;padding:0 1px}
+.empty{padding:40px 0;font-size:18px}
+footer{border-top:4px solid var(--ink);margin-top:40px;font-size:14px;color:var(--mute)}
+footer a{color:var(--emi)}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="lead">
+    <h1 id="ttl">Terminal-Spickzettel</h1>
+    <p id="sub">Die wichtigsten Regeln und Befehle für das Terminal auf dem MacBook – mit Beispielen zum Kopieren.</p>
+    <ul>
+      <li><b>1</b>Befehl eintippen, dann Enter drücken.</li>
+      <li><b>2</b>Leerzeichen trennt Befehl, Optionen und Ziel.</li>
+      <li><b>3</b>Ctrl + C bricht jeden laufenden Befehl ab.</li>
+      <li><b>4</b>Tab vervollständigt Namen – spart Tippfehler.</li>
+    </ul>
+  </div>
+  <div class="pic">
+    <div class="term" id="term">
+      <div class="bar"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i><span id="bart">Terminal — zsh</span></div>
+      <div class="tb">
+        <div class="anat" id="anat"></div>
+        <div class="out" id="out"></div>
+      </div>
+    </div>
+    <small>So ist ein Befehl aufgebaut. Die Ausgabe ist ein Beispiel.</small>
+  </div>
+</header>
+
+<div class="tools band" style="padding-block:12px">
+  <div class="wrap">
+    <div class="seg" role="group" aria-label="System wählen">
+      <button id="b-mac" aria-pressed="true">macOS</button>
+      <button id="b-bsd" aria-pressed="false">FreeBSD</button>
+    </div>
+    <div class="find">
+      <input id="q" type="search" placeholder="Suchen: z. B. kopieren, Leerzeichen, grep, löschen …" autocomplete="off" aria-label="Befehle durchsuchen">
+      <kbd>/</kbd>
+    </div>
+    <span id="cnt"></span>
+  </div>
+  <nav class="wrap scroll" id="nav" aria-label="Abschnitte"></nav>
+</div>
+
+<main class="band" style="padding-top:0"><div class="wrap" id="list"></div></main>
+
+<footer class="band"><div class="wrap">
+  <p><b>Quellen:</b> Apple, „Terminal – Benutzerhandbuch“ (<a href="https://support.apple.com/de-de/guide/terminal/welcome/mac">support.apple.com/guide/terminal</a>); FreeBSD Handbook, Kapitel „FreeBSD Basics“, „Installing Applications“ und „Updating FreeBSD“ (<a href="https://docs.freebsd.org/en/books/handbook/">docs.freebsd.org</a>); dazu die Handbuchseiten im System, z. B. <code>man zsh</code>, <code>man sh</code>, <code>man ls</code>, <code>man pkg</code>. Stand: macOS 15, FreeBSD 14.</p>
+  <p>Tipp: Jede Angabe lässt sich im Terminal mit <code>man befehl</code> selbst nachprüfen.</p>
+</div></footer>
+
+<script>
+{
+/* o: a = beide Systeme, m = nur macOS, f = nur FreeBSD
+   ex: [Befehl, Kommentar]   ok/bad: Richtig-/Falsch-Beispiele */
+const S={r:'Schreibregeln',k:'Tastatur & Sonderzeichen',n:'Navigation',f:'Dateien & Ordner',a:'Anzeigen & Suchen',u:'Rechte & Benutzer',p:'Prozesse & System',w:'Netzwerk',i:'Software & Updates',m:'Mac-Extras',b:'Dienste, Festplatten & Hardware'};
+const D=[
+// ---------- Schreibregeln ----------
+{s:'r',o:'a',c:'Prompt nicht mittippen',d:'Am Zeilenanfang steht der Prompt. Er zeigt nur, dass das Terminal bereit ist. In Anleitungen steht davor oft $, % oder #. Diese Zeichen tippt man nicht mit.',ok:['ls'],bad:['$ ls'],n:'% = zsh (Mac), $ = sh (FreeBSD), # = Administrator (root).'},
+{s:'r',o:'a',c:'Leerzeichen trennt die Teile',d:'Befehl, Optionen und Ziel stehen jeweils durch ein Leerzeichen getrennt. Fehlt es, kennt das Terminal den Befehl nicht.',ok:['ls -l Dokumente'],bad:['ls-l Dokumente','ls -lDokumente']},
+{s:'r',o:'a',c:'Groß- und Kleinschreibung',d:'Befehle und Optionen werden immer kleingeschrieben, wenn nicht anders angegeben. -l und -L sind verschiedene Optionen.',ok:['ls -l'],bad:['LS -l','Ls -l'],n:'Mac: Das Dateisystem APFS unterscheidet bei Dateinamen standardmäßig nicht zwischen groß und klein. FreeBSD (UFS/ZFS) unterscheidet immer: Brief.txt und brief.txt sind zwei Dateien.'},
+{s:'r',o:'a',c:'Leerzeichen im Dateinamen',d:'Ein Name mit Leerzeichen sieht für das Terminal aus wie zwei Namen. Lösung: Namen in Anführungszeichen setzen oder vor jedes Leerzeichen einen Backslash \\ schreiben.',ok:['cd "Meine Angebote"','cd Meine\\ Angebote'],bad:['cd Meine Angebote'],n:'Mac-Trick: Ordner aus dem Finder ins Terminal ziehen – der Pfad wird korrekt eingefügt.'},
+{s:'r',o:'a',c:'"…" doppelte und \'…\' einfache Anführungszeichen',d:'In doppelten Anführungszeichen werden Variablen wie $HOME ersetzt. In einfachen Anführungszeichen bleibt alles genau so, wie es dasteht.',ok:['echo "Ich bin $USER"','echo \'Preis: $100\''],n:'Ausgabe 1: Ich bin ich. Ausgabe 2: Preis: $100'},
+{s:'r',o:'a',c:'Keine typografischen Anführungszeichen',d:'Nur die geraden Zeichen " und \' funktionieren. Deutsche „Gänsefüßchen“ oder ‚einfache‘ aus Word, Pages, Notizen oder E-Mails erzeugen Fehler.',ok:['grep "Angebot" liste.txt'],bad:['grep „Angebot“ liste.txt','grep “Angebot” liste.txt'],n:'Mac: Systemeinstellungen → Tastatur → Texteingabe → Bearbeiten → „Intelligente Anführungszeichen und Striche“ ausschalten, wenn Befehle aus Notizen kopiert werden.'},
+{s:'r',o:'a',c:'Minus - und Doppel-Minus --',d:'Optionen beginnen mit einem Minus. Ein Minus steht vor einem Buchstaben (-l), zwei Minus vor einem Wort (--version). Mehrere Buchstaben-Optionen darf man zusammenziehen.',ok:['ls -l -a','ls -la','ls -la -h'],bad:['ls –la','ls — la'],n:'Achtung: Word und Mac-Programme machen aus -- gern einen Gedankenstrich – oder —. Das Terminal versteht nur das normale Minus.'},
+{s:'r',o:'a',c:'-- beendet die Optionen',d:'Beginnt ein Dateiname selbst mit einem Minus, sagt -- dem Befehl: „Ab hier kommen nur noch Namen.“',ok:['rm -- -alt.txt']},
+{s:'r',o:'a',c:'Pfade: / ~ . ..',d:'/ ist die oberste Ebene und trennt Ordner. ~ ist dein Benutzerordner. . ist der aktuelle Ordner, .. der übergeordnete. Ein Pfad mit / am Anfang ist absolut, ohne / relativ zum aktuellen Ordner.',ok:['cd /Users/ich/Dokumente','cd ~/Dokumente','cd ..','cd ../Bilder'],n:'Benutzerordner: Mac /Users/name, FreeBSD /home/name. Programme aus pkg liegen unter FreeBSD in /usr/local.'},
+{s:'r',o:'a',c:'Platzhalter * ? [ ]',d:'* steht für beliebig viele Zeichen, ? für genau ein Zeichen, [abc] für eines der Zeichen in der Klammer.',ok:['ls *.pdf','ls Angebot_202?.pdf','ls Bild[1-3].jpg']},
+{s:'r',o:'a',c:'Umleiten > >> | <',d:'> schreibt die Ausgabe in eine Datei und überschreibt sie. >> hängt an. | (Pipe) gibt die Ausgabe an den nächsten Befehl weiter. < liest aus einer Datei.',ok:['ls > liste.txt','date >> protokoll.txt','ls -l | less','sort < namen.txt'],n:'> überschreibt ohne Rückfrage. Im Zweifel >> verwenden.'},
+{s:'r',o:'a',c:'Befehle verketten && ; || &',d:'&& führt den nächsten Befehl nur aus, wenn der vorige geklappt hat. ; führt immer aus. || nur bei Fehler. & am Ende lässt den Befehl im Hintergrund laufen.',ok:['mkdir Projekt && cd Projekt','cd /tmp ; ls','ping -c 1 server || echo "nicht erreichbar"']},
+{s:'r',o:'a',c:'Sonderzeichen schützen',d:'Diese Zeichen haben eine besondere Bedeutung: $ & ! * ? ( ) ; | < > # ~ " \' \\ und das Leerzeichen. Sollen sie wörtlich gemeint sein: in einfache Anführungszeichen setzen oder einen Backslash davor schreiben.',ok:['echo \'A&B GmbH\'','echo A\\&B'],bad:['echo A&B GmbH']},
+{s:'r',o:'a',c:'# leitet einen Kommentar ein',d:'Alles hinter # (mit Leerzeichen davor) wird ignoriert. Praktisch für Notizen in Skripten.',ok:['ls -la   # zeigt alle Dateien']},
+{s:'r',o:'a',c:'Löschen ist endgültig',d:'rm löscht ohne Papierkorb und ohne Rückfrage. sudo bzw. root hebt alle Schutzmechanismen auf. Befehle mit sudo oder rm -r vor dem Enter zweimal lesen.',ok:['rm -i datei.txt'],bad:['sudo rm -rf /'],n:'-i fragt vor jedem Löschen nach.'},
+{s:'r',o:'a',c:'Hilfe: man statt --help',d:'Mac und FreeBSD nutzen BSD-Werkzeuge. Viele davon kennen kein --help. Die vollständige Anleitung zeigt man. Blättern mit Leertaste, suchen mit /wort, beenden mit q.',ok:['man ls','man -k kopieren'],bad:['ls --help'],n:'man -k sucht nach Stichwort in allen Anleitungen (englische Begriffe funktionieren besser: man -k copy).'},
+// ---------- Tastatur ----------
+{s:'k',o:'a',c:'Tab',d:'Vervollständigt Befehle, Datei- und Ordnernamen. Zweimal Tab zeigt alle Möglichkeiten.',ex:[['cd Dok','jetzt Tab drücken → cd Dokumente/']]},
+{s:'k',o:'a',c:'↑ / ↓',d:'Blättert durch die zuletzt eingegebenen Befehle.'},
+{s:'k',o:'a',c:'Ctrl + C',d:'Bricht den laufenden Befehl sofort ab.'},
+{s:'k',o:'a',c:'Ctrl + D',d:'Beendet die Eingabe bzw. schließt die Sitzung (wie exit).'},
+{s:'k',o:'a',c:'Ctrl + A / Ctrl + E',d:'Springt an den Anfang bzw. das Ende der Zeile.'},
+{s:'k',o:'a',c:'Ctrl + U',d:'Löscht alles links vom Cursor in der aktuellen Zeile.'},
+{s:'k',o:'a',c:'Ctrl + L',d:'Leert den Bildschirm (wie clear).'},
+{s:'k',o:'m',c:'Ctrl + R',d:'Sucht rückwärts in früheren Befehlen. Tippen, Enter führt den Treffer aus.'},
+{s:'k',o:'m',c:'Cmd + K',d:'Terminal.app: Bildschirm und Verlauf komplett leeren.'},
+{s:'k',o:'m',c:'Cmd + T / Cmd + N',d:'Terminal.app: neuer Tab bzw. neues Fenster.'},
+{s:'k',o:'m',c:'Sonderzeichen auf der deutschen Mac-Tastatur',d:'| = Alt + 7 · \\ = Alt + Shift + 7 · ~ = Alt + N, dann Leertaste · [ ] = Alt + 5 / 6 · { } = Alt + 8 / 9 · @ = Alt + L.',n:'Alt ist die Taste ⌥ (Option).'},
+{s:'k',o:'f',c:'Sonderzeichen auf der deutschen PC-Tastatur',d:'| = AltGr + < · \\ = AltGr + ß · ~ = AltGr + + · [ ] = AltGr + 8 / 9 · { } = AltGr + 7 / 0 · @ = AltGr + Q.',n:'Kommen falsche Zeichen, ist die US-Belegung aktiv. Siehe kbdmap unten.'},
+{s:'k',o:'f',c:'Ctrl + Alt + F1 … F8',d:'Wechselt an der Konsole zwischen den virtuellen Terminals ttyv0 bis ttyv7.'},
+{s:'k',o:'f',c:'Rollen (Scroll Lock)',d:'An der Konsole: Rollen drücken, dann mit Bild ↑ / ↓ zurückblättern. Nochmal Rollen beendet das Blättern.'},
+{s:'k',o:'f',c:'kbdmap',d:'Wählt an der Konsole die Tastaturbelegung aus einem Menü. Dauerhaft auf Deutsch stellt sysrc um.',ex:[['kbdmap','Menü öffnen'],['sysrc keymap="de.kbd"','dauerhaft deutsch (als root)']]},
+// ---------- Navigation ----------
+{s:'n',o:'a',c:'pwd',d:'Zeigt, in welchem Ordner du gerade bist (print working directory).',ex:[['pwd','→ /Users/ich bzw. /home/ich']]},
+{s:'n',o:'a',c:'ls',d:'Listet den Inhalt eines Ordners auf.',ex:[['ls',''],['ls -l','ausführlich mit Größe, Datum, Rechten'],['ls -la','auch versteckte Dateien (beginnen mit .)'],['ls -lh','Größen lesbar in K, M, G'],['ls -lt','neueste zuerst']]},
+{s:'n',o:'a',c:'cd',d:'Wechselt den Ordner (change directory).',ex:[['cd Dokumente','in einen Unterordner'],['cd ..','eine Ebene nach oben'],['cd','zurück in den Benutzerordner'],['cd -','zurück zum vorigen Ordner'],['cd /','ganz nach oben']]},
+{s:'n',o:'m',c:'open',d:'Öffnet Dateien, Ordner oder Programme wie ein Doppelklick im Finder.',ex:[['open .','aktuellen Ordner im Finder öffnen'],['open angebot.pdf','mit dem Standardprogramm öffnen'],['open -a "TextEdit" notiz.txt','mit einem bestimmten Programm']]},
+{s:'n',o:'a',c:'clear',d:'Leert den Bildschirm.',ex:[['clear','']]},
+// ---------- Dateien ----------
+{s:'f',o:'a',c:'mkdir',d:'Legt einen neuen Ordner an.',ex:[['mkdir Projekte',''],['mkdir -p Kunden/2026/Angebote','mit allen Zwischenordnern']]},
+{s:'f',o:'a',c:'touch',d:'Legt eine leere Datei an oder aktualisiert das Datum einer vorhandenen.',ex:[['touch notiz.txt','']]},
+{s:'f',o:'a',c:'cp',d:'Kopiert Dateien oder Ordner.',ex:[['cp angebot.pdf angebot_alt.pdf','Datei kopieren'],['cp angebot.pdf ~/Desktop/','in einen anderen Ordner'],['cp -R Projekt Projekt_Sicherung','ganzen Ordner kopieren']],n:'Bei BSD-Systemen ist -R die übliche Schreibweise für „mit Unterordnern“.'},
+{s:'f',o:'a',c:'mv',d:'Verschiebt oder benennt um.',ex:[['mv alt.txt neu.txt','umbenennen'],['mv bericht.pdf Archiv/','verschieben']]},
+{s:'f',o:'a',c:'rm',d:'Löscht Dateien – endgültig, ohne Papierkorb.',ex:[['rm datei.txt',''],['rm -i *.tmp','mit Rückfrage bei jeder Datei'],['rm -r Ordner','Ordner mit Inhalt löschen']],n:'rm -rf löscht ohne jede Rückfrage. Nur verwenden, wenn der Pfad sicher stimmt.',w:1},
+{s:'f',o:'a',c:'rmdir',d:'Löscht einen leeren Ordner.',ex:[['rmdir Leer','']]},
+{s:'f',o:'a',c:'ln -s',d:'Erstellt eine Verknüpfung (symbolischer Link).',ex:[['ln -s ~/Dokumente/Kunden kunden','Verknüpfung „kunden“ im aktuellen Ordner']]},
+{s:'f',o:'a',c:'tar',d:'Packt Ordner in ein Archiv und wieder aus.',ex:[['tar -czf sicherung.tar.gz Projekt','packen und komprimieren'],['tar -xzf sicherung.tar.gz','auspacken'],['tar -tzf sicherung.tar.gz','Inhalt anzeigen']]},
+{s:'f',o:'m',c:'zip / unzip',d:'Erstellt ZIP-Archive, die jeder Windows-PC öffnen kann.',ex:[['zip -r angebote.zip Angebote','Ordner zippen'],['unzip angebote.zip','entpacken']]},
+{s:'f',o:'f',c:'unzip',d:'Entpackt ZIP-Archive (im Grundsystem enthalten). zip zum Packen gibt es per pkg install zip.',ex:[['unzip archiv.zip','']]},
+{s:'f',o:'a',c:'file',d:'Zeigt, was für eine Datei es wirklich ist.',ex:[['file bild.jpg','→ JPEG image data …']]},
+{s:'f',o:'m',c:'nano / vim',d:'Texteditoren im Terminal. nano ist für Einsteiger am einfachsten: Ctrl + O speichert, Ctrl + X beendet.',ex:[['nano notiz.txt','']],n:'vim beenden: Esc, dann :q! (ohne Speichern) oder :wq (speichern).'},
+{s:'f',o:'f',c:'ee / vi',d:'ee (easy editor) ist im Grundsystem und einsteigerfreundlich: Esc öffnet das Menü zum Speichern und Beenden. vi ist der klassische Editor.',ex:[['ee /etc/rc.conf','als root bearbeiten']],n:'vi beenden: Esc, dann :q! (ohne Speichern) oder :wq (speichern).'},
+// ---------- Anzeigen & Suchen ----------
+{s:'a',o:'a',c:'cat',d:'Gibt den Inhalt einer Datei komplett aus. Gut für kurze Dateien.',ex:[['cat notiz.txt','']]},
+{s:'a',o:'a',c:'less',d:'Zeigt lange Dateien seitenweise. Leertaste blättert, /wort sucht, n springt zum nächsten Treffer, q beendet.',ex:[['less protokoll.txt','']]},
+{s:'a',o:'a',c:'head / tail',d:'Zeigt den Anfang bzw. das Ende einer Datei.',ex:[['head -n 20 liste.csv','erste 20 Zeilen'],['tail -n 20 liste.csv','letzte 20 Zeilen'],['tail -f protokoll.log','neue Zeilen live verfolgen (Ctrl + C beendet)']]},
+{s:'a',o:'a',c:'grep',d:'Sucht Text in Dateien.',ex:[['grep "Angebot" notizen.txt','Zeilen mit dem Wort'],['grep -i "angebot" notizen.txt','ohne Groß/klein-Unterschied'],['grep -rn "Ausschreibung" ~/Dokumente','in allen Unterordnern, mit Zeilennummer'],['ls -l | grep pdf','Ausgabe eines anderen Befehls filtern']]},
+{s:'a',o:'a',c:'find',d:'Sucht Dateien nach Name, Größe oder Datum.',ex:[['find . -name "*.pdf"','alle PDFs ab hier'],['find ~ -iname "*angebot*"','Name enthält „angebot“, egal ob groß/klein'],['find ~ -size +100M','Dateien über 100 MB'],['find . -mtime -7','in den letzten 7 Tagen geändert']]},
+{s:'a',o:'m',c:'mdfind',d:'Sucht über den Spotlight-Index – sehr schnell, auch im Inhalt von Dokumenten.',ex:[['mdfind "Ausschreibung Frankfurt"','Inhalt und Namen'],['mdfind -name rechnung','nur im Dateinamen']]},
+{s:'a',o:'a',c:'wc',d:'Zählt Zeilen, Wörter und Zeichen.',ex:[['wc -l kunden.csv','Anzahl Zeilen']]},
+{s:'a',o:'a',c:'sort / uniq',d:'Sortiert Zeilen bzw. entfernt doppelte aufeinanderfolgende Zeilen.',ex:[['sort namen.txt',''],['sort namen.txt | uniq','sortiert und ohne Doppelte'],['sort -r namen.txt','absteigend']]},
+{s:'a',o:'a',c:'diff',d:'Vergleicht zwei Dateien Zeile für Zeile.',ex:[['diff angebot_v1.txt angebot_v2.txt','']]},
+{s:'a',o:'a',c:'echo',d:'Gibt Text oder den Wert einer Variablen aus.',ex:[['echo "Hallo"',''],['echo $HOME','Pfad des Benutzerordners'],['echo $PATH','wo das System nach Programmen sucht']]},
+{s:'a',o:'a',c:'which',d:'Zeigt, wo ein Programm liegt.',ex:[['which python3','']]},
+{s:'a',o:'m',c:'history',d:'Listet die zuletzt eingegebenen Befehle.',ex:[['history',''],['!42','Befehl Nr. 42 erneut ausführen'],['!!','letzten Befehl wiederholen']]},
+{s:'a',o:'f',c:'fc -l',d:'Listet in der Standard-Shell sh die zuletzt eingegebenen Befehle.',ex:[['fc -l','']]},
+{s:'a',o:'a',c:'alias',d:'Legt eine Abkürzung für einen langen Befehl an.',ex:[['alias ll=\'ls -lah\'','ab jetzt reicht ll']],n:'Damit es dauerhaft gilt, die Zeile eintragen in: Mac ~/.zshrc · FreeBSD ~/.shrc.'},
+{s:'a',o:'m',c:'pbcopy / pbpaste',d:'Verbindet Terminal und Zwischenablage.',ex:[['pbcopy < adressen.txt','Dateiinhalt in die Zwischenablage'],['pwd | pbcopy','aktuellen Pfad kopieren'],['pbpaste > neu.txt','Zwischenablage in Datei schreiben']]},
+// ---------- Rechte & Benutzer ----------
+{s:'u',o:'a',c:'whoami / id',d:'Zeigt den eigenen Benutzernamen und die Gruppen.',ex:[['whoami',''],['id','']]},
+{s:'u',o:'m',c:'sudo',d:'Führt einen Befehl als Administrator aus. Fragt nach deinem Mac-Passwort – beim Tippen erscheinen keine Zeichen, das ist normal.',ex:[['sudo softwareupdate -l','']],n:'sudo nur verwenden, wenn ein Befehl es wirklich braucht.',w:1},
+{s:'u',o:'f',c:'su -',d:'Wechselt zum Administrator root. Dein Benutzer muss dafür in der Gruppe wheel sein. exit kehrt zurück.',ex:[['su -',''],['pw groupmod wheel -m ich','Benutzer „ich“ zu wheel hinzufügen (als root)']]},
+{s:'u',o:'f',c:'sudo / doas',d:'Ist nicht im Grundsystem. Installation als root, danach Rechte mit visudo vergeben.',ex:[['pkg install sudo',''],['visudo','Zeile %wheel ALL=(ALL:ALL) ALL aktivieren']]},
+{s:'u',o:'f',c:'adduser',d:'Legt interaktiv einen neuen Benutzer an (als root).',ex:[['adduser','']]},
+{s:'u',o:'a',c:'chmod',d:'Ändert Zugriffsrechte. r = lesen (4), w = schreiben (2), x = ausführen (1); Reihenfolge: Besitzer, Gruppe, Andere.',ex:[['chmod +x skript.sh','ausführbar machen'],['chmod 644 datei.txt','Besitzer liest+schreibt, andere lesen'],['chmod 700 Privat','nur der Besitzer hat Zugriff']]},
+{s:'u',o:'a',c:'chown',d:'Ändert den Besitzer einer Datei (benötigt Administratorrechte).',ex:[['sudo chown ich datei.txt','Mac'],['chown ich:ich datei.txt','FreeBSD als root']]},
+{s:'u',o:'a',c:'passwd',d:'Ändert das eigene Passwort.',ex:[['passwd','']]},
+// ---------- Prozesse & System ----------
+{s:'p',o:'m',c:'top',d:'Zeigt laufende Programme live, sortiert nach Prozessorlast. q beendet.',ex:[['top -o cpu','']]},
+{s:'p',o:'f',c:'top',d:'Zeigt laufende Programme und Speicher live. q beendet.',ex:[['top','']]},
+{s:'p',o:'a',c:'ps',d:'Listet laufende Prozesse mit ihrer Nummer (PID).',ex:[['ps aux',''],['ps aux | grep firefox','einen bestimmten suchen']]},
+{s:'p',o:'a',c:'kill / killall / pkill',d:'Beendet Prozesse über die Nummer oder den Namen.',ex:[['kill 1234','Prozess mit PID 1234'],['kill -9 1234','erzwingen, wenn er nicht reagiert'],['killall Safari','nach Name'],['pkill firefox','nach Namensteil']]},
+{s:'p',o:'a',c:'df / du',d:'Zeigt freien Speicherplatz bzw. wie groß Ordner sind.',ex:[['df -h','freier Platz aller Laufwerke'],['du -sh *','Größe jedes Eintrags im Ordner'],['du -sh ~/Downloads','Größe eines Ordners']]},
+{s:'p',o:'a',c:'uptime / date / cal',d:'Laufzeit seit dem Start, Datum und Uhrzeit, Kalender.',ex:[['uptime',''],['date',''],['cal','']]},
+{s:'p',o:'m',c:'sw_vers',d:'Zeigt die macOS-Version.',ex:[['sw_vers','']]},
+{s:'p',o:'f',c:'freebsd-version / uname',d:'Zeigt die FreeBSD-Version und Details zum Kernel.',ex:[['freebsd-version -ku','Kernel- und Userland-Version'],['uname -a','']]},
+{s:'p',o:'a',c:'sysctl',d:'Liest Systemwerte wie Prozessor und Arbeitsspeicher.',ex:[['sysctl hw.ncpu','Anzahl Prozessorkerne'],['sysctl -n machdep.cpu.brand_string','Mac: Prozessorname']]},
+{s:'p',o:'f',c:'dmesg',d:'Zeigt die Startmeldungen des Kernels – hilfreich bei Hardwareproblemen.',ex:[['dmesg | less','']]},
+{s:'p',o:'m',c:'shutdown',d:'Fährt den Mac herunter oder startet neu.',ex:[['sudo shutdown -h now','ausschalten'],['sudo shutdown -r now','neu starten']]},
+{s:'p',o:'f',c:'shutdown / reboot',d:'Fährt das System herunter oder startet neu (als root).',ex:[['shutdown -p now','ausschalten'],['shutdown -r now','neu starten'],['reboot','sofort neu starten']]},
+{s:'p',o:'f',c:'Protokolle',d:'Die wichtigsten Systemmeldungen stehen in /var/log/messages.',ex:[['tail -f /var/log/messages','live mitlesen']]},
+{s:'p',o:'a',c:'exit',d:'Beendet die aktuelle Shell bzw. Sitzung.',ex:[['exit','']]},
+// ---------- Netzwerk ----------
+{s:'w',o:'a',c:'ping',d:'Prüft, ob ein Rechner erreichbar ist.',ex:[['ping -c 4 example.com','4 Pakete senden']],n:'Ohne -c läuft ping endlos – Ctrl + C beendet.'},
+{s:'w',o:'a',c:'ifconfig',d:'Zeigt Netzwerkschnittstellen und IP-Adressen.',ex:[['ifconfig','']]},
+{s:'w',o:'m',c:'ipconfig getifaddr',d:'Zeigt schnell die eigene IP-Adresse im WLAN.',ex:[['ipconfig getifaddr en0','']]},
+{s:'w',o:'a',c:'host',d:'Löst einen Domainnamen in eine IP-Adresse auf (DNS-Abfrage).',ex:[['host example.com','']]},
+{s:'w',o:'a',c:'netstat -rn',d:'Zeigt die Routing-Tabelle, also auch das Standard-Gateway.',ex:[['netstat -rn','']]},
+{s:'w',o:'a',c:'ssh',d:'Verbindet sich verschlüsselt mit einem anderen Rechner.',ex:[['ssh ich@192.168.1.20',''],['ssh -p 2222 ich@server.de','anderer Port']]},
+{s:'w',o:'a',c:'scp',d:'Kopiert Dateien verschlüsselt zwischen Rechnern.',ex:[['scp bericht.pdf ich@server.de:/home/ich/','hochladen'],['scp ich@server.de:/home/ich/log.txt .','herunterladen']]},
+{s:'w',o:'m',c:'curl',d:'Lädt Dateien aus dem Internet herunter.',ex:[['curl -O https://example.com/datei.zip','unter Originalnamen speichern'],['curl -I https://example.com','nur die Kopfzeilen prüfen']]},
+{s:'w',o:'f',c:'fetch',d:'Lädt Dateien aus dem Internet herunter (im Grundsystem enthalten; curl gibt es per pkg).',ex:[['fetch https://example.com/datei.zip','']]},
+{s:'w',o:'f',c:'sockstat',d:'Zeigt, welche Programme auf welchen Ports lauschen.',ex:[['sockstat -4l','IPv4, nur lauschende Ports']]},
+{s:'w',o:'m',c:'networksetup',d:'Liest und ändert die Netzwerkeinstellungen des Mac.',ex:[['networksetup -listallhardwareports','alle Anschlüsse mit Namen']]},
+// ---------- Software ----------
+{s:'i',o:'m',c:'softwareupdate',d:'Sucht und installiert macOS-Updates.',ex:[['softwareupdate -l','verfügbare Updates anzeigen'],['sudo softwareupdate -i -a','alle installieren']]},
+{s:'i',o:'m',c:'xcode-select --install',d:'Installiert die Entwicklerwerkzeuge (git, make …). Wird oft vor Homebrew benötigt.',ex:[['xcode-select --install','']]},
+{s:'i',o:'m',c:'brew (Homebrew)',d:'Der verbreitete Paketmanager für den Mac. Nicht vorinstalliert – die Installationszeile steht auf brew.sh.',ex:[['brew search wget','suchen'],['brew install wget','installieren'],['brew update && brew upgrade','alles aktualisieren'],['brew list','installierte Pakete'],['brew uninstall wget','entfernen']]},
+{s:'i',o:'f',c:'pkg',d:'Der Paketmanager von FreeBSD (Befehle als root). Beim ersten Aufruf richtet sich pkg selbst ein.',ex:[['pkg update','Paketliste aktualisieren'],['pkg search firefox','suchen'],['pkg install firefox','installieren'],['pkg upgrade','alle Pakete aktualisieren'],['pkg info','installierte Pakete'],['pkg delete firefox','entfernen'],['pkg autoremove','nicht mehr benötigte Abhängigkeiten entfernen']]},
+{s:'i',o:'f',c:'freebsd-update',d:'Aktualisiert das Grundsystem mit Sicherheits-Patches (als root).',ex:[['freebsd-update fetch','Updates herunterladen'],['freebsd-update install','installieren']]},
+{s:'i',o:'f',c:'Ports',d:'Alternative zu pkg: Software aus dem Quellcode bauen. Für Einsteiger ist pkg der einfachere Weg.',ex:[['cd /usr/ports/editors/nano && make install clean','']]},
+// ---------- Mac-Extras ----------
+{s:'m',o:'m',c:'say',d:'Lässt den Mac Text vorlesen.',ex:[['say "Termin in zehn Minuten"','']]},
+{s:'m',o:'m',c:'caffeinate',d:'Verhindert den Ruhezustand, solange der Befehl läuft. Ctrl + C beendet.',ex:[['caffeinate -d','Bildschirm bleibt an'],['caffeinate -t 3600','für eine Stunde']]},
+{s:'m',o:'m',c:'screencapture',d:'Erstellt Bildschirmfotos.',ex:[['screencapture -i ausschnitt.png','Bereich mit der Maus wählen']]},
+{s:'m',o:'m',c:'defaults',d:'Ändert versteckte Einstellungen. Beispiel: versteckte Dateien im Finder anzeigen.',ex:[['defaults write com.apple.finder AppleShowAllFiles -bool true && killall Finder','']],n:'Schneller ohne Terminal: im Finder Cmd + Shift + . drücken.'},
+{s:'m',o:'m',c:'diskutil',d:'Zeigt und verwaltet Laufwerke.',ex:[['diskutil list','alle Laufwerke und Partitionen'],['diskutil info /','Details zum Startvolume']]},
+{s:'m',o:'m',c:'chsh',d:'Wechselt die Standard-Shell. Seit macOS Catalina (10.15) ist zsh Standard.',ex:[['chsh -s /bin/zsh','']]},
+// ---------- FreeBSD-Verwaltung ----------
+{s:'b',o:'f',c:'service',d:'Startet, stoppt und prüft Dienste (als root).',ex:[['service sshd status',''],['service sshd restart',''],['service -e','alle aktivierten Dienste']]},
+{s:'b',o:'f',c:'sysrc',d:'Trägt Einstellungen sicher in /etc/rc.conf ein, z. B. Dienste beim Start aktivieren.',ex:[['sysrc sshd_enable="YES"','SSH beim Start aktivieren'],['sysrc -a','alle Einträge anzeigen']]},
+{s:'b',o:'f',c:'bsdconfig',d:'Menü zur Systemkonfiguration – praktisch für Einsteiger.',ex:[['bsdconfig','']]},
+{s:'b',o:'f',c:'gpart',d:'Zeigt die Partitionen der Festplatten.',ex:[['gpart show','']]},
+{s:'b',o:'f',c:'zpool / zfs',d:'Verwaltet das ZFS-Dateisystem.',ex:[['zpool status','Zustand der Pools'],['zfs list','Dateisysteme und Belegung'],['zfs snapshot zroot/home@vorher','Schnappschuss anlegen']]},
+{s:'b',o:'f',c:'mount / umount',d:'Hängt Laufwerke ein bzw. aus.',ex:[['mount','eingehängte Laufwerke anzeigen'],['mount -t msdosfs /dev/da0s1 /mnt','USB-Stick (FAT) einhängen'],['umount /mnt','aushängen']]},
+{s:'b',o:'f',c:'camcontrol / usbconfig',d:'Listet angeschlossene Laufwerke bzw. USB-Geräte.',ex:[['camcontrol devlist',''],['usbconfig','']]},
+{s:'b',o:'f',c:'pciconf',d:'Listet die eingebaute Hardware (Grafik, Netzwerk …).',ex:[['pciconf -lv','']]},
+{s:'b',o:'f',c:'kldstat / kldload',d:'Zeigt bzw. lädt Kernel-Module (Treiber).',ex:[['kldstat',''],['kldload fusefs','Modul laden (als root)']]},
+{s:'b',o:'f',c:'Shell',d:'Standard-Shell ist sh – seit FreeBSD 14 auch für root (vorher csh). Die Shell eines Benutzers ändert chsh.',ex:[['echo $SHELL','aktuelle Shell'],['chsh -s /bin/sh','']]},
+];
+
+const $=s=>document.querySelector(s);
+const h=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const V={
+ mac:{t:'Terminal — zsh',sub:'Die wichtigsten Regeln und Befehle für das Terminal auf dem MacBook – mit Beispielen zum Kopieren.',
+  tok:[['ich@MacBook ~ %','t1','Prompt – nicht mittippen'],['ls','t2','Befehl'],[' ','t3','Leerzeichen'],['-la','t4','Optionen mit Minus'],[' ','t3','Leerzeichen'],['~/Dokumente','t5','Ziel (Pfad)']],
+  out:'drwx------   6 ich  staff   192 12 Dez 09:14 .\ndrwxr-xr-x+ 18 ich  staff   576 10 Dez 17:02 ..\ndrwxr-xr-x   9 ich  staff   288 11 Dez 15:40 Angebote\n-rw-r--r--   1 ich  staff 48213  8 Dez 11:05 Ist-Analyse.pdf'},
+ bsd:{t:'ttyv0 — FreeBSD 14 · sh',sub:'Die wichtigsten Regeln und Befehle für die Kommandozeile unter FreeBSD – mit Beispielen zum Kopieren.',
+  tok:[['ich@freebsd:~ $','t1','Prompt – nicht mittippen'],['ls','t2','Befehl'],[' ','t3','Leerzeichen'],['-la','t4','Optionen mit Minus'],[' ','t3','Leerzeichen'],['/usr/local/etc','t5','Ziel (Pfad)']],
+  out:'total 24\ndrwxr-xr-x   8 root  wheel   21 Dec 12 09:14 .\ndrwxr-xr-x  14 root  wheel   15 Dec  1 18:30 ..\n-rw-r--r--   1 root  wheel 1352 Dec  3 10:22 pkg.conf\ndrwxr-xr-x   2 root  wheel    3 Dec  3 10:22 rc.d'}
+};
+let os='mac';
+const cp=[];
+
+function hl(s,re){
+  if(!re)return h(s);
+  return String(s).split(re).map((x,i)=>i%2?'<mark>'+h(x)+'</mark>':h(x)).join('');
+}
+function exRow(c,k,re,cls){
+  cp.push(c);
+  return '<div class="ex"><pre>'+hl(c,re)+(k?'  <em># '+hl(k,re)+'</em>':'')+'</pre><button type="button" data-i="'+(cp.length-1)+'" aria-label="Befehl kopieren">Kopieren</button></div>';
+}
+function card(e,re){
+  const key=e.s==='k'&&!e.ex&&!e.c.includes(' auf ');
+  let x='<article class="it'+'"><h3>'+(key?e.c.split(' / ').map(k=>'<kbd class="k">'+hl(k,re)+'</kbd>').join(' / '):hl(e.c,re))+'</h3>';
+  x+='<p>'+hl(e.d,re)+'</p>';
+  if(e.ex)x+=e.ex.map(([c,k])=>exRow(c,k,re)).join('');
+  if(e.ok)x+='<div class="ok"><span class="lab">Richtig</span>'+e.ok.map(c=>exRow(c,'',re)).join('')+'</div>';
+  if(e.bad)x+='<div class="no"><span class="lab">Falsch</span>'+e.bad.map(c=>'<div class="ex"><pre>'+hl(c,re)+'</pre></div>').join('')+'</div>';
+  if(e.n)x+='<p class="note'+(e.w?' warn':'')+'">'+hl(e.n,re)+'</p>';
+  return x+'</article>';
+}
+function txt(e){return [e.c,e.d,e.n,S[e.s],...(e.ex||[]).flat(),...(e.ok||[]),...(e.bad||[])].join(' ').toLowerCase()}
+
+function render(){
+  cp.length=0;
+  const want=os==='mac'?'m':'f';
+  const q=$('#q').value.trim().toLowerCase();
+  const tk=q.split(/\s+/).filter(Boolean);
+  const re=tk.length?new RegExp('('+tk.map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi'):null;
+  const items=D.filter(e=>(e.o==='a'||e.o===want)&&tk.every(t=>txt(e).includes(t)));
+  let out='',nav='';
+  for(const k in S){
+    const g=items.filter(e=>e.s===k);
+    if(!g.length)continue;
+    out+='<section id="s-'+k+'"><div class="sh"><h2>'+S[k]+'</h2><span>'+g.length+'</span></div><div class="grid">'+g.map(e=>card(e,re)).join('')+'</div></section>';
+    nav+='<a href="#s-'+k+'">'+S[k]+'</a>';
+  }
+  $('#list').innerHTML=out||'<p class="empty">Keine Treffer für „'+h(q)+'“. Tipp: kürzeres Wort probieren, z. B. „kopier“ statt „kopieren“ – oder auf das andere System umschalten.</p>';
+  $('#nav').innerHTML=nav;
+  $('#cnt').textContent=items.length+(items.length===1?' Eintrag':' Einträge');
+}
+function setOS(n){
+  os=n;
+  const v=V[n];
+  $('#b-mac').setAttribute('aria-pressed',n==='mac');
+  $('#b-bsd').setAttribute('aria-pressed',n==='bsd');
+  $('#term').classList.toggle('bsd',n==='bsd');
+  $('#bart').textContent=v.t;
+  $('#sub').textContent=v.sub;
+  $('#anat').innerHTML=v.tok.map(([t,c,l])=>'<div class="tok"><code class="'+c+'">'+(t===' '?'␣':h(t))+'</code><small>'+h(l)+'</small></div>').join('');
+  $('#out').textContent=v.out;
+  try{localStorage.setItem('tsz-os',n)}catch(e){}
+  const want=n==='mac'?'macos':'freebsd';
+  if(location.hash.slice(1)!==want&&!location.hash.startsWith('#s-'))history.replaceState(null,'','#'+want);
+  render();
+}
+
+$('#b-mac').addEventListener('click',()=>setOS('mac'));
+$('#b-bsd').addEventListener('click',()=>setOS('bsd'));
+$('#q').addEventListener('input',render);
+document.addEventListener('keydown',e=>{
+  if(e.key==='/'&&document.activeElement!==$('#q')){e.preventDefault();$('#q').focus()}
+  else if(e.key==='Escape'&&document.activeElement===$('#q')){$('#q').value='';render()}
+});
+$('#list').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-i]');if(!b)return;
+  const t=cp[+b.dataset.i];
+  try{await navigator.clipboard.writeText(t);b.textContent='Kopiert'}
+  catch(err){const r=document.createRange();r.selectNodeContents(b.previousElementSibling);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Markiert'}
+  setTimeout(()=>b.textContent='Kopieren',1400);
+});
+window.addEventListener('hashchange',()=>{const x=location.hash.slice(1);if(x==='freebsd'&&os!=='bsd')setOS('bsd');if(x==='macos'&&os!=='mac')setOS('mac')});
+
+let start='mac';
+try{start=localStorage.getItem('tsz-os')||'mac'}catch(e){}
+if(location.hash==='#freebsd')start='bsd';
+if(location.hash==='#macos')start='mac';
+setOS(start);
+}
+</script>
+</body>
+</html>
